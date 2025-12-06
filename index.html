@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Varnavidya Music — Landing</title>
+
+  <!-- AOS (scroll animations) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-img: url('bg-studio.jpg'); /* <-- ganti nama file bg di sini jika perlu */
+      --gold: #ffb700;
+      --muted: #bfbfbf;
+      --card: rgba(20,20,20,0.75);
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial;color:#fff;background-color:#070707}
+    /* hero background */
+    .hero {
+      min-height: 72vh;
+      background-image: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.65)), var(--bg-img);
+      background-size: cover;
+      background-position: center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:30px;
+    }
+
+    /* NAVBAR */
+    header.nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.3));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav-left{display:flex;align-items:center;gap:18px}
+    .brand {
+      font-weight:800;
+      letter-spacing:1px;
+      color:var(--gold);
+      font-size:20px;
+      cursor:pointer;
+    }
+    .nav-center{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+    }
+    .nav-center .title{
+      pointer-events:auto;
+      font-size:18px;
+      font-weight:700;
+      color:#fff;
+      opacity:0.95;
+    }
+    nav.links{display:flex;gap:14px;align-items:center}
+    nav.links a{
+      color:var(--muted);
+      font-size:14px;
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav.links a:hover{color:#fff; background:rgba(255,255,255,0.02)}
+
+    /* login/register on right (slightly shifted as requested) */
+    .auth {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn {
+      padding:9px 14px;
+      border-radius:8px;
+      font-weight:700;
+      border:1px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+      text-decoration:none;
+      color:#fff;
+      display:inline-block;
+    }
+    .btn.login{ background:transparent; color:var(--gold); border-color:rgba(255,183,0,0.12); }
+    .btn.register{ background:var(--gold); color:#000; margin-left:6px; }
+
+    /* HERO CONTENT (center) */
+    .hero-inner{
+      width:100%;
+      max-width:1150px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    .hero-copy{
+      padding:28px;
+      background: linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+    .eyebrow{ color:var(--gold); font-weight:700; letter-spacing:1px; margin-bottom:10px; }
+    .headline{
+      font-size:44px;
+      line-height:1.02;
+      margin:0 0 12px 0;
+      font-weight:900;
+      color:#fff;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .sub{
+      color:var(--muted); margin-bottom:18px; max-width:620px;
+    }
+    .hero-cta{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .btn-primary{ background:var(--gold); color:#000; border-radius:10px; padding:12px 18px; font-weight:800; text-decoration:none; }
+    .btn-outline{ border:1px solid rgba(255,255,255,0.06); color:#fff; padding:10px 16px; border-radius:10px; text-decoration:none; }
+
+    /* right side big cover (visual area) */
+    .hero-media{
+      position:relative;
+      height:420px;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.45));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .hero-media img{ width:100%; height:100%; object-fit:cover; opacity:0.95; }
+
+    /* PRODUCTS SECTION (grid 4) */
+    section.products{
+      max-width:1200px;
+      margin:40px auto;
+      padding:20px;
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .section-head h2{ margin:0; font-size:22px; letter-spacing:0.6px; }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:18px;
+    }
+    .product-card{
+      background:var(--card);
+      border-radius:12px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.03);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .product-card:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.6); }
+    .product-img{ height:220px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+    .product-img img{ max-width:100%; max-height:100%; object-fit:contain; display:block; }
+    .product-title{ margin:10px 0 6px 0; font-weight:700; font-size:15px; color:#fff }
+    .product-price{ color:var(--gold); font-weight:800; margin-bottom:8px; }
+    .product-actions{ display:flex; gap:8px; }
+
+    /* FOOTER */
+    footer.site{
+      margin-top:40px;
+      background:#ffffff;
+      border-top:1px solid rgba(255, 255, 255, 0.03);
+      padding:28px 18px;
+    }
+    .footer-inner{ max-width:1200px; margin:0 auto; display:flex; gap:20px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; }
+    .footer-col{ min-width:220px; color:var(--muted) }
+    .footer-col h4{ color:#000000; margin-bottom:10px }
+    .socials{ display:flex; gap:10px; margin-top:8px }
+    .socials a{ color:var(--muted); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,0.02) }
+
+    /* mobile tweaks */
+    @media (max-width:1000px){
+      .hero-inner{ grid-template-columns:1fr; }
+      .grid{ grid-template-columns:repeat(2,1fr); }
+      .product-img{ height:180px }
+    }
+    @media (max-width:600px){
+      header.nav{ padding:10px 14px }
+      .grid{ grid-template-columns:repeat(1,1fr) }
+      .headline{ font-size:28px }
+      .product-img{ height:160px }
+    }
+
+    /* little decorative numbering like sample */
+    .decor-number{ color:rgba(0, 0, 0, 0.08); font-weight:900; font-size:140px; position:absolute; right:22px; bottom:10px; pointer-events:none; font-family:Montserrat; opacity:0.12 }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="brand" onclick="location.href='index.html'">Varnavidya</div>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#products">Produk</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="nav-center">
+      <div class="title">Varnavidya Music</div>
+    </div>
+
+    <div class="auth">
+      <!-- slightly shifted to the right as requested -->
+      <a class="btn login" href="login.html">Login</a>
+      <a class="btn register" href="regis.html">Register</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" role="banner">
+    <div class="hero-inner" data-aos="fade-up" data-aos-delay="120">
+      <div class="hero-copy">
+        <div class="eyebrow">Dark Guitar Studio</div>
+        <h1 class="headline">Suara. Gaya. Legacy — <br> Varnavidya Music</h1>
+        <p class="sub">Koleksi alat musik premium: gitar akustik & elektrik, bass, drum, piano digital. Desain gelap, feel panggung — lihat produk unggulan kami di bawah.</p>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="#products">Lihat Produk</a>
+          <a class="btn-outline" href="#about">Tentang Kami</a>
+        </div>
+      </div>
+
+      <div class="hero-media" data-aos="zoom-in" data-aos-delay="220">
+        <!-- contoh image (jika mau ganti, letakkan file di folder yg sama): hero-cover.jpg -->
+        <img src="p1.jpg" alt="Studio cover">
+        <div class="decor-number">01</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS (grid 4) -->
+  <section id="products" class="products" data-aos="fade-up">
+    <div class="section-head">
+      <h2>Produk Unggulan</h2>
+      <div style="color:var(--muted)">Koleksi terbaru & best seller</div>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <!-- JS akan render produk di sini -->
+    </div>
+  </section>
+
+  <!-- ABOUT (simple block) -->
+  <section id="about" style="max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted)" data-aos="fade-up">
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <h3 style="color:#fff;margin:0 0 8px 0">Tentang Varnavidya</h3>
+        <p style="margin:0">Varnavidya Music adalah toko alat musik yang menyediakan gitar, bass, piano, drum, dan berbagai perlengkapan musik berkualitas. Kami fokus pada harga terjangkau, produk berkualitas, dan pelayanan ramah untuk semua kalangan—mulai dari pemula sampai musisi profesional.
+Toko musik simple, lengkap, dan terpercaya.</p>
+      </div>
+      <div style="width:260px;min-width:200px">
+        <div style="background:var(--glass);padding:12px;border-radius:8px">
+          <strong>Alamat</strong><br>
+          Jl. Ampera poncol no 56 Tanggerang Selatan— Indonesia
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site" id="contact">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Varnavidya Music</h4>
+        <p style="color:var(--muted);max-width:320px">Toko alat musik online & offline — garansi kualitas & layanan after-sales. Follow kami untuk promo & rilis.</p>
+        <div class="socials" aria-hidden>
+          <a href="https://www.instagram.com/" target="_blank" title="Instagram"><img src="instagram.png" alt="ig" style="width:18px;height:18px"></a>
+          <a href="https://www.facebook.com/" target="_blank" title="Facebook"><img src="facebook.png" alt="fb" style="width:18px;height:18px"></a>
+          <a href="https://www.tiktok.com/" target="_blank" title="TikTok"><img src="tiktok.png" alt="tt" style="width:18px;height:18px"></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <p style="color:var(--muted);margin:6px 0">Pengiriman · Retur · FAQ</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <p style="color:var(--muted);margin:6px 0">support@varnavidya official<br>+62 852 6643 1527</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration:700, once:true });
+
+    /* ---------- PRODUCTS DATA (sama seperti dashboardmu) ---------- */
+    const products = [
+      { id:"gitar-ak", name:"CORT AD810E OP", price:"Rp2.190.000", img:"gitar.jpg", category:"gitar" },
+      { id:"gitar-elek", name:"GIBSON LES PAUL", price:"Rp22.350.000", img:"elektrik.jpg", category:"gitar" },
+      { id:"bas-1", name:"Yamaha BB-1200", price:"Rp8.242.974", img:"bas.webp", category:"bas" },
+      { id:"piano-dig", name:"Roland GO:PIANO", price:"Rp9.500.000", img:"piano.jpg", category:"piano" }
+    ];
+
+    /* render 4 product cards */
+    const grid = document.getElementById('productGrid');
+    function formatCard(p){
+      return `
+        <div class="product-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="product-img"><img src="${p.img}" alt="${p.name}"></div>
+          <div class="product-title">${p.name}</div>
+          <div class="product-price">${p.price}</div>
+          <div class="product-actions">
+            <a class="btn-outline" href="javascript:;" onclick="openDetail('${p.id}')">Lihat</a>
+            <a class="btn-primary" href="javascript:;" onclick="addToCart('${p.id}')">Tambah</a>
+          </div>
+        </div>
+      `;
+    }
+    grid.innerHTML = products.map(formatCard).join('');
+
+    /* ---------- small cart logic (client side demo) ---------- */
+    let cart = [];
+    function addToCart(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return alert('Produk tidak ditemukan');
+      const found = cart.find(c=>c.id===id);
+      if(found) found.qty++;
+      else cart.push({ id:p.id, name:p.name, price:p.price, qty:1 });
+      alert('Ditambahkan ke keranjang: ' + p.name);
+    }
+
+    /* ---------- open detail (bisa sambung ke dashboard detail nanti) ---------- */
+    function openDetail(id){
+      const p = products.find(x=>x.id===id);
+      if(!p) return;
+      // Untuk landing page, kita arahkan ke halaman dashboard / detail (kalau ada).
+      // Jika kamu punya dashboard/detail route, ubah URL di bawah:
+      // contoh: location.href = `dashboard.html?product=${id}`
+      alert(p.name + " — " + p.price + "\\n(klik nanti untuk ke detail atau dashboard)");
+    }
+
+    /* ---------- optional: keyboard focus for accessibility ---------- */
+    document.addEventListener('keydown', e=>{
+      if(e.key === 'Escape'){ AOS.refresh(); }
+    });
+  </script>
+</body>
+</html>

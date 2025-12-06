@@ -1,0 +1,653 @@
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Varnavidya Music — Full Interaktif</title>
+    <style>
+    :root {
+        --bg:#0f0f10;
+        --card:#161616;
+        --accent:#ff9800;
+        --muted:#bfbfbf;
+    }
+    * { box-sizing:border-box; }
+    body {
+        margin:0;
+        font-family: Inter, system-ui, Arial;
+        background: url('p1.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color:#fff;
+    }
+
+    /* HEADER */
+    header {
+        padding:14px 16px;
+        position:sticky;
+        top:0;
+        z-index:50;
+        background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+        display:flex;
+        gap:12px;
+        align-items:center;
+    }
+
+    .brand { 
+        font-weight:
+        700;color:var(--accent);
+        font-size:18px;
+        cursor:pointer; 
+    }
+    .search { 
+        flex:1; 
+        display:flex; 
+        gap:8px; 
+        align-items:center; 
+    }
+    .search input { 
+        width:100%; 
+        padding:10px 12px; 
+        border-radius:10px; 
+        border:none; 
+        background:#111; 
+        color:#fff; 
+    }
+
+    /* FILTERS */
+    .filters { 
+        display:flex; 
+        gap:8px; 
+        margin-left:10px; 
+        overflow-x:auto; 
+        padding-bottom:4px; 
+    }
+    .chip { 
+        padding:8px 12px; 
+        background:#151515; 
+        border-radius:999px; 
+        cursor:pointer; 
+        transition:0.2s; 
+        color:var(--muted); 
+        flex-shrink:0; 
+    }
+    .chip.active { 
+        background: linear-gradient(45deg,var(--accent),#ffc107); 
+        color:#000; 
+        transform:scale(1.03); 
+    }
+
+    /* MAIN GRID */
+    main { 
+        padding:16px; 
+        max-width:1100px; 
+        margin:0 auto; 
+    }
+    .grid { 
+        display:grid; 
+        grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); 
+        gap:14px; 
+    }
+
+    /* CARD */
+    .card { 
+        background:var(--card); 
+        border-radius:12px; 
+        padding:12px; cursor:pointer; 
+        box-shadow:0 4px 18px rgba(0,0,0,0.6); 
+        opacity:0; 
+        transition:0.3s; 
+    }
+    .card.show { 
+        opacity:1; 
+    }
+    .card:hover { 
+        transform:translateY(-6px); 
+        box-shadow:0 10px 30px rgba(0,0,0,0.7); 
+    }
+    .card img { 
+        width:100%; 
+        height:160px; 
+        object-fit:cover; 
+        border-radius:8px; 
+        margin-bottom:10px; 
+    }
+    .h3 { 
+        font-size:16px; 
+        margin:6px 0; 
+    }
+    .price { 
+        color:var(--accent); 
+        font-weight:700; 
+    }
+
+    /* DETAIL PAGE */
+    #pageDetail { 
+        display:none; 
+        padding-bottom:80px; 
+        max-width:900px; 
+        margin:0 auto; 
+        animation: fadeIn 0.3s ease; 
+    }
+    .detail-wrap { 
+        display:grid; 
+        grid-template-columns:1fr; 
+        gap:12px; 
+    }
+    @media(min-width:900px){ 
+        .detail-wrap{grid-template-columns:1fr 420px;} 
+    }
+    .detail-img { 
+        width:100%; 
+        border-radius:12px; 
+        object-fit:cover; 
+        max-height:520px; 
+    }
+    .back { 
+        display:inline-block; 
+        margin-bottom:8px; 
+        padding:8px 12px; background:#222; 
+        border-radius:8px; cursor:pointer; 
+        color:var(--muted); 
+    }
+    .detail-info { 
+        background:var(--card); 
+        padding:12px; 
+        border-radius:12px; 
+    }
+
+    /* STARS & REVIEWS */
+    .stars { 
+        font-size:18px; 
+        color:gold; 
+        margin-bottom:6px; 
+    }
+    .reviews { 
+        margin-top:12px; 
+    }
+    .review { 
+        background:#131313; 
+        padding:10px; 
+        border-radius:10px; 
+        margin-bottom:8px; 
+    }
+    .review small { 
+        color:var(--muted); 
+    }
+    .review-form input, .review-form textarea, .review-form select { 
+        width:100%; 
+        padding:8px; 
+        margin:6px 0; 
+        border-radius:8px; 
+        border:none; 
+        background:#0f0f0f; 
+        color:#fff; 
+    }
+
+    /* BUTTONS */
+    .btn-primary, .btn-secondary { 
+        padding:10px 12px; 
+        border:none; 
+        border-radius:8px; 
+        cursor:pointer; 
+        font-weight:700; 
+        transition:0.15s; }
+    .btn-primary { 
+        background:var(--accent); 
+        color:#000; 
+    }
+    .btn-secondary { 
+        background:#2b2b2b; 
+        color:var(--muted); 
+    }
+    .btn-primary:hover, .btn-secondary:hover { 
+        transform: translateY(-2px) scale(1.02); 
+        box-shadow:0 6px 20px rgba(255,255,255,0.1); 
+    }
+
+
+    /* CART */
+    #cartIcon { 
+        position:fixed; 
+        bottom:16px; 
+        right:16px; 
+        font-size:32px; 
+        cursor:pointer; 
+        z-index:100; 
+        background:var(--accent); 
+        color:#000; 
+        padding:12px; 
+        border-radius:50%; 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+    }
+    #cartSidebar {
+        position: fixed;
+        right: -420px;
+        top: 0;
+        width: 420px;
+        max-width: 90%;
+        height: 100%;
+        background: var(--card);
+        padding: 20px;
+        box-shadow: -6px 0 20px rgba(0,0,0,0.7);
+        transition: right 0.5s cubic-bezier(0.68,-0.55,0.27,1.55);
+        z-index: 70;
+        overflow-y: auto;
+        border-left: 1px solid rgba(255,255,255,0.05);
+    }
+    #cartSidebar.active { right:0; 
+    }
+    #cartSidebar img { 
+        width:70px; 
+        height:70px; object-fit:cover; 
+        border-radius:8px; 
+        transition:0.2s; 
+    }
+    #cartSidebar img:hover{ 
+        transform:scale(1.05); 
+    }
+    @media(max-width:768px){ 
+        #cartSidebar{width:100%; 
+            right:-100%;
+            max-width:100%; 
+            padding:16px;} 
+        }
+
+    /* CHAT MODAL */
+    #chatModal { 
+        position:fixed; 
+        left:50%; top:50%; 
+        transform:translate(-50%,-50%) scale(0.9); 
+        width:90%; 
+        max-width:420px; 
+        background:#101010; 
+        padding:14px; 
+        border-radius:12px; 
+        box-shadow:0 10px 40px rgba(0,0,0,0.6); 
+        display:none; 
+        z-index:80; 
+        transition:0.25s; 
+        opacity:0; 
+    }
+    #chatModal.show { 
+        display:block; 
+        transform:translate(-50%,-50%) scale(1); 
+        opacity:1; 
+    }
+    #chatModal textarea { 
+        width:100%; 
+        height:110px; 
+        padding:10px; 
+        border-radius:8px; 
+        background:#0d0d0d; color:#fff; 
+        border:none; 
+    }
+
+    /* UTIL */
+    .muted{color:var(--muted); 
+        font-size:13px;
+    }
+    @keyframes fadeIn{
+        0%{opacity:0}100%{opacity:1}
+        }
+    </style>
+    </head>
+    <body>
+
+    <header>
+        <div class="brand">Varnavidya Music</div>
+        <div class="search"><input id="searchInput" placeholder="Cari produk..." oninput="applyFilter()"></div>
+        <div class="filters" id="filterWrap">
+            <div class="chip active" data-cat="all" onclick="setCategory('all',this)">Semua</div>
+            <div class="chip" data-cat="gitar" onclick="setCategory('gitar',this)">Gitar</div>
+            <div class="chip" data-cat="drum" onclick="setCategory('drum',this)">Drum</div>
+            <div class="chip" data-cat="piano" onclick="setCategory('piano',this)">Piano</div>
+            <div class="chip" data-cat="bas" onclick="setCategory('bas',this)">Bas</div>
+            <div class="chip" data-cat="log out" onclick="setCategory('log out',this)">Log out</div>
+        </div>
+    </header>
+
+    <main>
+    <section id="pageDashboard">
+        <h2 style="margin-top:6px">Produk Unggulan</h2>
+        <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="pageDetail">
+        <div style="max-width:1100px; margin:0 auto;">
+            <div class="back" onclick="showDashboard()">← Kembali ke daftar</div>
+            <div class="detail-wrap">
+                <div>
+                    <img id="detailImg" class="detail-img" alt="gambar produk">
+                    <div class="detail-info">
+                        <h2 id="detailName"></h2>
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <div id="detailPrice" class="price"></div>
+                            <div id="detailStock" class="stock"></div>
+                        </div>
+                        <div style="margin-top:8px;">
+                            <span id="avgStars" class="stars"></span>
+                            <span id="avgText" class="muted" style="margin-left:8px"></span>
+                        </div>
+                        <p id="detailDesc" style="margin-top:12px;color:var(--muted)"></p>
+                        <div style="display:flex;gap:8px;margin-top:10px;">
+                            <button class="btn-primary" onclick="addToCartFromDetail()">Tambah ke Keranjang</button>
+                            <button class="btn-secondary" onclick="openChat()">Chat Penjual</button>
+                        </div>
+                        <div class="reviews" id="reviewsWrap">
+                            <h3 style="margin-top:14px">Ulasan Pembeli</h3>
+                            <div id="reviewsList"></div>
+                            <div class="review-form" style="margin-top:8px;">
+                                <h4>Tambah Ulasan</h4>
+                                <input id="reviewName" placeholder="Nama (opsional)">
+                                <select id="reviewRating">
+                                    <option value="5">5 — Sangat Bagus</option>
+                                    <option value="4">4 — Bagus</option>
+                                    <option value="3">3 — Rata-rata</option>
+                                    <option value="2">2 — Kurang</option>
+                                    <option value="1">1 — Buruk</option>
+                                </select>
+                                <textarea id="reviewText" placeholder="Tulis ulasan singkat..."></textarea>
+                                <div style="display:flex;gap:8px;">
+                                    <button class="btn-primary" onclick="submitReview()">Kirim Ulasan</button>
+                                    <button class="btn-secondary" onclick="clearReviewForm()">Batal</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding-left:8px;">
+                    <div style="background:#161616;padding:12px;border-radius:12px;">
+                        <h3 id="sideName"></h3>
+                        <p id="sidePrice" style="color:var(--accent);font-weight:700"></p>
+                        <p class="muted" id="sideStock"></p>
+                        <div style="height:8px"></div>
+                        <button class="btn-primary" style="width:100%" onclick="addToCartFromDetail()">Tambah ke Keranjang</button>
+                        <div style="height:10px"></div>
+                        <button class="btn-secondary" style="width:100%" onclick="openChat()">Chat Penjual</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SOCIAL MEDIA ICONS - BAWAH DASHBOARD -->
+    <div id="socialBar" style="display:flex;gap:20px;justify-content:center;padding:12px 0;margin-top:20px;">
+        <a href="https://www.instagram.com/username" target="_blank" title="Instagram">
+            <img src="instagram.png" alt="Instagram" style="width:36px;height:36px;">
+        </a>
+        <a href="https://www.facebook.com/username" target="_blank" title="Facebook">
+            <img src="facebook.png" alt="Facebook" style="width:36px;height:36px;">
+        </a>
+        <a href="https://www.tiktok.com/@username" target="_blank" title="TikTok">
+            <img src="tiktok.png" alt="TikTok" style="width:36px;height:36px;">
+        </a>
+    </div>
+
+    </main>
+
+    <!-- CART -->
+    <div id="cartIcon" title="Keranjang (klik)">🛒 <span id="cartCount" style="margin-left:6px;font-weight:700;color:#000;"></span></div>
+    <aside id="cartSidebar">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>Keranjang</h2>
+            <button onclick="closeCart()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">✕</button>
+        </div>
+        <div id="cartItems" style="margin-top:12px"></div>
+
+        <!-- === INPUT ALAMAT === -->
+        <label for="address" class="muted">Alamat Pengiriman:</label>
+        <input type="text" id="address" placeholder="Masukkan alamat..." style="width:100%;padding:8px;margin:6px 0;border-radius:8px;background:#0f0f0f;color:#fff;border:none;">
+        <button class="btn-secondary" style="width:100%;margin-bottom:8px;" onclick="openGoogleMaps()">Buka di Google Maps</button>
+
+        <label for="paymentMethod" class="muted">Pilih metode pembayaran:</label>
+        <select id="paymentMethod" style="width:100%;padding:8px;margin:6px 0;border-radius:8px;background:#0f0f0f;color:#fff;border:none;">
+            <option value="cod">COD / Bayar di tempat</option>
+            <option value="qris">QRIS / Scan QR</option>
+            <option value="transfer">Transfer Bank</option>
+        </select>
+
+        <div id="qrisArea" style="display:none;margin-top:10px;text-align:center;">
+            <p class="muted">Scan QRIS di bawah ini untuk membayar:</p>
+            <img src="barcode.jpeg" alt="QRIS" style="width:180px;height:180px;object-fit:contain;">
+        </div>
+
+        <div id="bankTransferArea" style="display:none;margin-top:10px;">
+            <p class="muted">Pilih bank untuk transfer:</p>
+            <select id="bankSelect" style="width:100%;padding:8px;margin:6px 0;border-radius:8px;background:#0f0f0f;color:#fff;border:none;">
+                <option value="" disabled selected>Pilih bank</option>
+                <option value="bca">BCA - 1234567890</option>
+                <option value="bni">BNI - 0987654321</option>
+                <option value="mandiri">Mandiri - 1122334455</option>
+            </select>
+            <p class="muted" id="bankCode" style="margin-top:6px;"></p>
+        </div>
+
+        <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="checkout()">Checkout</button>
+    </aside>
+
+    <!-- CHAT MODAL -->
+    <div id="chatModal" role="dialog" aria-modal="true">
+        <h3>Chat Penjual</h3>
+        <p class="muted">Kirim pesan singkat ke penjual (demo, tidak terkirim ke server).</p>
+        <textarea id="chatMsg" placeholder="Tulis pesan..."></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn-primary" onclick="sendChat()">Kirim</button>
+            <button class="btn-secondary" onclick="closeChat()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+    // ===== DATA PRODUK =====
+    const products = [
+        { id:"gitar-ak", name:"CORT AD810E OP Electric Acoustic Guitar", price:"Rp2.190.000", img:"gitar.jpg", category:"gitar", stock:12, desc:"Cort AD810E OP adalah salah satu model paling populer...", reviews:[{name:"Rara",rating:5,text:"Suara mantap, senar enak."},{name:"Budi",rating:4,text:"Bagus, cuma senarnya agak keras."}] },
+        { id:"gitar-elek", name:"GIBSON LES PAUL STUDIO VINTAGE SUNBURST ELECTRIC GUITAR", price:"Rp22.350.000", img:"elektrik.jpg", category:"gitar", stock:8, desc:"Gitar elektrik dengan pickup humbucker, cocok rock.", reviews:[{name:"Ika",rating:5,text:"Tembus, sustain panjang!"}] },
+        { id:"gitar-elek", name:"CORT CR100-CRS Electric Guitar", price:"Rp3.560.000", img:"elektrik2.jpg", category:"gitar", stock:8, desc:"Gitar elektrik dengan pickup humbucker, cocok rock.", reviews:[{name:"isna",rating:5,text:"Tembus, sustain panjang!"}] },
+        { id:"bas", name:"Yamaha BB-1200 Paul McCartney", price:"Rp8.242.974,36", img:"bas.webp", category:"bas", stock:2, desc:"bas nyaa bagus.", reviews:[{name:"Sinta",rating:5,text:"whoth it, recommended!"}] },
+        { id:"bas", name:"Yamaha Bass Elektrik BB235", price:"Rp3.666.400", img:"bas2.webp", category:"bas", stock:10, desc:"desain bagus.", reviews:[{name:"Sinta",rating:5,text:"recommended!"}] },
+        { id:"drum-set1", name:"Premier Series Elite H289962QAPF 6-Piece Drum Set", price:"Rp83.000.000", img:"drum.jpg", category:"drum", stock:5, desc:"Drum lengkap basic kit untuk latihan dan panggung.", reviews:[{name:"Andi",rating:4,text:"Mantap, build quality oke."}] },
+        { id:"drum-set2", name:"PEARL DRUM SET EXX-725 P/C-PURE WHITE", price:"Rp10.160.000", img:"drum3.jpg", category:"drum", stock:5, desc:"Drum lengkap basic kit untuk latihan dan panggung.", reviews:[{name:"Andi",rating:4,text:"Mantap, build quality oke."}] },
+        { id:"drum-set3", name:"Sonor AQX Micro 4-piece Shell Pack - Blue Ocean Sparkle", price:"Rp12.000.000", img:"drum2.jpg", category:"drum", stock:5, desc:"Drum lengkap basic kit untuk latihan dan panggung.", reviews:[{name:"Andi",rating:4,text:"Mantap, build quality oke."}] },
+        { id:"piano-dig", name:"Roland GO:Piano GO-88PX 88 Keys Digital Piano", price:"Rp9.500.000", img:"piano.jpg", category:"piano", stock:7, desc:"Piano digital dengan suara realistis dan pedal.", reviews:[{name:"Sinta",rating:5,text:"Mirip piano asli, recommended!"}] },
+    ];
+
+    // ===== STATE =====
+    let currentCategory="all", currentProduct=null, cart=[];
+
+    // ===== RENDER GRID =====
+    const grid = document.getElementById("productGrid");
+    function renderGrid(){
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        grid.innerHTML = "";
+        const filtered = products.filter(p => 
+            (currentCategory === "all" || p.category === currentCategory) && 
+            (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+        );
+        if(filtered.length === 0){
+            grid.innerHTML = `<div style="color:var(--muted);padding:30px;background:#0f0f0f;border-radius:10px">Produk tidak ditemukan.</div>`;
+            return;
+        }
+        filtered.forEach((p, i) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <img src="${p.img}" alt="${p.name}">
+                <h3 class="h3">${p.name}</h3>
+                <div class="price">${p.price}</div>
+            `;
+            card.addEventListener("click",()=>showDetail(p.id));
+            grid.appendChild(card);
+            setTimeout(()=>card.classList.add("show"), i*50);
+        });
+    }
+    renderGrid();
+
+    // ===== FILTER =====
+    function setCategory(cat,el){
+        currentCategory=cat;
+        document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+        el.classList.add("active");
+        renderGrid();
+    }
+    function applyFilter(){ renderGrid(); }
+
+    // ===== DETAIL =====
+    function showDetail(id){
+        currentProduct = products.find(p=>p.id===id);
+        if(!currentProduct) return;
+        document.getElementById("pageDashboard").style.display="none";
+        document.getElementById("pageDetail").style.display="block";
+
+        document.getElementById("detailImg").src=currentProduct.img;
+        document.getElementById("detailName").innerText=currentProduct.name;
+        document.getElementById("detailPrice").innerText=currentProduct.price;
+        document.getElementById("detailStock").innerText = `Stok tersedia: ${currentProduct.stock}`;
+        document.getElementById("detailDesc").innerText=currentProduct.desc;
+        document.getElementById("sideName").innerText=currentProduct.name;
+        document.getElementById("sidePrice").innerText=currentProduct.price;
+        document.getElementById("sideStock").innerText = `Stok: ${currentProduct.stock}`;
+
+        renderReviews();
+    }
+    function showDashboard(){
+        currentProduct=null;
+        document.getElementById("pageDetail").style.display="none";
+        document.getElementById("pageDashboard").style.display="block";
+    }
+
+    // ===== REVIEWS =====
+    function renderReviews(){
+        const wrap = document.getElementById("reviewsList");
+        wrap.innerHTML="";
+        let starsSum = 0;
+        if(currentProduct.reviews.length===0){ wrap.innerHTML="<p class='muted'>Belum ada ulasan.</p>"; }
+        currentProduct.reviews.forEach(r=>{
+            starsSum += r.rating;
+            const div = document.createElement("div");
+            div.className="review";
+            div.innerHTML = `<strong>${r.name || "Anonim"}</strong> - <span style="color:gold;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><br><small>${r.text}</small>`;
+            wrap.appendChild(div);
+        });
+        const avg = starsSum/currentProduct.reviews.length||0;
+        document.getElementById("avgStars").innerText = '★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+        document.getElementById("avgText").innerText = currentProduct.reviews.length>0?`(${currentProduct.reviews.length} ulasan)`:"";
+    }
+    function submitReview(){
+        const name=document.getElementById("reviewName").value.trim();
+        const rating=parseInt(document.getElementById("reviewRating").value);
+        const text=document.getElementById("reviewText").value.trim();
+        if(!text) return alert("Tulis ulasan dulu!");
+        currentProduct.reviews.push({name:name||"Anonim", rating, text});
+        renderReviews(); clearReviewForm();
+    }
+    function clearReviewForm(){
+        document.getElementById("reviewName").value="";
+        document.getElementById("reviewText").value="";
+        document.getElementById("reviewRating").value="5";
+    }
+
+    // ===== CART =====
+    const cartSidebar=document.getElementById("cartSidebar");
+    document.getElementById("cartIcon").addEventListener("click",()=>cartSidebar.classList.toggle("active"));
+    function closeCart(){ cartSidebar.classList.remove("active"); }
+
+    function addToCartFromDetail(){
+        if(!currentProduct) return;
+        addToCart(currentProduct.id);
+    }
+
+    function addToCart(id){
+        const existing = cart.find(c=>c.id===id);
+        if(existing){ existing.qty++; } else { const prod=products.find(p=>p.id===id); if(!prod) return; cart.push({id:prod.id,name:prod.name,price:prod.price,img:prod.img,qty:1}); }
+        renderCart();
+    }
+
+    function renderCart(){
+        const wrap=document.getElementById("cartItems");
+        wrap.innerHTML="";
+        if(cart.length===0){ wrap.innerHTML="<p class='muted'>Keranjang kosong.</p>"; document.getElementById("cartCount").innerText=""; return; }
+        document.getElementById("cartCount").innerText=cart.reduce((a,b)=>a+b.qty,0);
+        cart.forEach(c=>{
+            const div=document.createElement("div");
+            div.style.display="flex"; div.style.gap="8px"; div.style.marginBottom="8px"; div.style.alignItems="center";
+            div.innerHTML = `<img src="${c.img}" alt="${c.name}"><div style="flex:1"><strong>${c.name}</strong><br><span>${c.price} x ${c.qty}</span></div><button style="background:none;border:none;color:var(--accent);cursor:pointer;" onclick="removeCart('${c.id}')">❌</button>`;
+            wrap.appendChild(div); 
+        });
+    }
+
+    function removeCart(id){
+        cart = cart.filter(c=>c.id!==id);
+        renderCart();
+    }
+
+    // ===== CHAT =====
+    const chatModal=document.getElementById("chatModal");
+    function openChat(){
+        const waNumber = "6285266431527"; // ganti dengan nomor WA penjual, format internasional
+        const text = encodeURIComponent("Halo, saya ingin bertanya tentang produk *" + (currentProduct ? currentProduct.name : "") + "*.");
+        const url = `https://wa.me/${waNumber}?text=${text}`;
+        window.open(url, "_blank");
+    }
+
+    function closeChat(){ chatModal.classList.remove("show"); }
+    function sendChat(){ const msg=document.getElementById("chatMsg").value.trim(); if(!msg) return alert("Tulis pesan!"); alert("Pesan terkirim (demo): "+msg); document.getElementById("chatMsg").value=""; closeChat(); }
+
+    // ===== CHECKOUT & ALAMAT + BANK =====
+    function openGoogleMaps(){
+        const addr = document.getElementById("address").value.trim();
+        if(!addr) return alert("Isi alamat dulu!");
+        const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
+        window.open(url, "_blank");
+    }
+
+    document.getElementById("paymentMethod").addEventListener("change", e=>{
+        document.getElementById("qrisArea").style.display = e.target.value==="qris" ? "block":"none";
+        document.getElementById("bankTransferArea").style.display = e.target.value==="transfer" ? "block":"none";
+    });
+
+    document.getElementById("bankSelect").addEventListener("change", e=>{
+        const val = e.target.value;
+        let code = "";
+        if(val==="bca") code="BCA - 1234567890";
+        else if(val==="bni") code="BNI - 0987654321";
+        else if(val==="mandiri") code="Mandiri - 1122334455";
+        document.getElementById("bankCode").innerText = "Kode pembayaran: " + code;
+    });
+
+    function checkout(){
+        if(cart.length===0){ alert("Keranjang kosong!"); return;}
+        const addr = document.getElementById("address").value.trim();
+        if(!addr){ alert("Isi alamat pengiriman!"); return;}
+        const method = document.getElementById("paymentMethod").value;
+        if(method==="transfer"){
+            const bank = document.getElementById("bankSelect").value;
+            if(!bank){ alert("Pilih bank untuk transfer!"); return; }
+        }
+        alert("Checkout berhasil\nAlamat: "+addr+"\nMetode: "+method);
+        cart = [];
+        renderCart(); 
+        closeCart(); 
+        renderGrid();
+        if(currentProduct){
+            document.getElementById("detailStock").innerText = `Stok tersedia: ${currentProduct.stock}`;
+            document.getElementById("sideStock").innerText = `Stok: ${currentProduct.stock}`;
+        }
+    }
+    // ==== LOGOUT FUNCTION ====
+    function logout(){
+        // hapus status login
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("username");
+
+        // kembali ke landing page
+        window.location.href = "index.html"; 
+    }
+
+    // Tangani klik log out
+    document.querySelector(".chip[data-cat='log out']").addEventListener("click", logout);
+
+
+    </script>
+
+    </body>
+    </html>

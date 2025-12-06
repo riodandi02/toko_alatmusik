@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Toko Alat Musik</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('p1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: rgba(0,0,0,0.55);
+      background-blend-mode: darken;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 380px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.35);
+      backdrop-filter: blur(3px);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .input-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #444;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 38px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .link a {
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .notif {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      background: rgba(255,255,255,0.95);
+      padding: 20px 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.45);
+      opacity: 0;
+      font-size: 17px;
+      transition: 0.3s ease;
+      z-index: 9999;
+    }
+
+    .notif.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .notif.error {
+      background: rgba(255, 100, 100, 0.95);
+      color: #fff;
+    }
+
+    .notif.success {
+      background: rgba(100, 255, 100, 0.95);
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Daftar Akun</h2>
+
+    <div class="input-box">
+      <label>Nama Lengkap</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="nama">
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>Email</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="email">
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>No. HP</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-phone"></i>
+        <input type="text" id="nohp" placeholder="08xxxxxxxxxx">
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>Password</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password">
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>Konfirmasi Password</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="konfirmasiPassword">
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>Alamat Rumah</label>
+      <div class="input-wrapper">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" id="alamat">
+      </div>
+    </div>
+
+    <button onclick="daftar()">Register</button>
+
+    <div class="link">
+      Sudah punya akun? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <div id="notif" class="notif">Berhasil Register!</div>
+
+<script>
+  function showNotif(msg, type="success") {
+    const n = document.getElementById("notif");
+    n.innerText = msg;
+    n.className = "notif show " + type;
+    setTimeout(() => {
+      n.classList.remove("show");
+    }, 1500);
+  }
+
+  function daftar() {
+    const nama = document.getElementById("nama").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const nohp = document.getElementById("nohp").value.trim();
+    const password = document.getElementById("password").value;
+    const konfirmasi = document.getElementById("konfirmasiPassword").value;
+    const alamat = document.getElementById("alamat").value.trim();
+
+    // Validasi semua kolom terisi
+    if(!nama || !email || !nohp || !password || !konfirmasi || !alamat){
+      showNotif("Semua kolom harus diisi!", "error");
+      return;
+    }
+
+    // Validasi nomor HP angka dan minimal 10 digit
+    if(!/^\d{10,15}$/.test(nohp)){
+      showNotif("No. HP harus angka dan minimal 10 digit!", "error");
+      return;
+    }
+
+    // Validasi panjang password minimal 6 karakter
+    if(password.length < 6){
+      showNotif("Password minimal 6 karakter!", "error");
+      return;
+    }
+
+    // Validasi password sama dengan konfirmasi
+    if(password !== konfirmasi){
+      showNotif("Password dan konfirmasi tidak sama!", "error");
+      return;
+    }
+
+    // Simpan ke localStorage
+    localStorage.setItem("nama", nama);
+    localStorage.setItem("email", email);
+    localStorage.setItem("nohp", nohp);
+    localStorage.setItem("password", password);
+    localStorage.setItem("alamat", alamat);
+
+    showNotif("Berhasil Register!", "success");
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
